@@ -136,7 +136,8 @@ public class GradeCalculatorTest {
     @Test
     public void testExamAdmission_Between40And45() {
         // YOUR CODE HERE
-        fail("TODO: Implement this test");
+        assertTrue(calculator.hasExamAdmission(42));
+        //fail("TODO: Implement this test");
     }
 
     // =====================================================================
@@ -167,9 +168,12 @@ public class GradeCalculatorTest {
     public void testClassAverage_FiveStudents() {
         // YOUR CODE HERE — use marks: 45, 55, 65, 75, 85
         // Expected average: 65.0
-        fail("TODO: Implement this test");
-    }
+        double[] marks = {45, 55, 65, 75, 85};
 
+       assertEquals(65.0, calculator.calculateClassAverage(marks), 0.01);
+        //fail("TODO: Implement this test");
+    }
+ 
     // =====================================================================
     // TEST GROUP 5: Pass Rate Calculation
     // Pass = final mark >= 50
@@ -193,8 +197,11 @@ public class GradeCalculatorTest {
     // TODO: Write a test for pass rate where no students pass
     @Test
     public void testPassRate_NonePass() {
-        // YOUR CODE HERE
-        fail("TODO: Implement this test");
+        double[] marks = {10, 20, 30, 40};
+
+    // 0 out of 4 students pass
+        assertEquals(0.0, calculator.calculatePassRate(marks), 0.01);
+        //fail("TODO: Implement this test");
     }
 
     // =====================================================================
@@ -216,8 +223,10 @@ public class GradeCalculatorTest {
     // TODO: Write a test where highest mark is at the beginning of the array
     @Test
     public void testHighestMark_FirstElement() {
-        // YOUR CODE HERE
-        fail("TODO: Implement this test");
+        double[] marks = {99, 85, 70, 60};
+
+    assertEquals(99.0, calculator.findHighestMark(marks), 0.01);
+        //fail("TODO: Implement this test");
     }
 
     // =====================================================================
@@ -283,7 +292,7 @@ public class GradeCalculatorTest {
     // TODO: Write a test for mark value of 105 (should be invalid)
     @Test
     public void testValidMark_WayOver100() {
-        // YOUR CODE HERE
-        fail("TODO: Implement this test");
+        assertFalse(calculator.isValidMark(105));
+        //fail("TODO: Implement this test");
     }
 }
