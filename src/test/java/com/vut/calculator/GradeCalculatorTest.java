@@ -131,13 +131,11 @@ public class GradeCalculatorTest {
         assertFalse(calculator.hasExamAdmission(39));
     }
 
-    // TODO: Write a test for a student with semester mark of 42
-    // (between the buggy threshold of 45 and correct threshold of 40)
-    @Test
-    public void testExamAdmission_Between40And45() {
-        // YOUR CODE HERE
-        fail("TODO: Implement this test");
-    }
+    // TODO 1: Semester mark of 42 should be admitted (threshold is 40, not 45)
+@Test
+public void testExamAdmission_Between40And45() {
+    assertTrue(calculator.hasExamAdmission(42));
+}
 
     // =====================================================================
     // TEST GROUP 4: Class Average Calculation
@@ -162,13 +160,12 @@ public class GradeCalculatorTest {
         assertEquals(0.0, calculator.calculateClassAverage(marks), 0.01);
     }
 
-    // TODO: Write a test for class average with 5 students
-    @Test
-    public void testClassAverage_FiveStudents() {
-        // YOUR CODE HERE — use marks: 45, 55, 65, 75, 85
-        // Expected average: 65.0
-        fail("TODO: Implement this test");
-    }
+    // TODO 2: Average of 45,55,65,75,85 should be 65.0
+@Test
+public void testClassAverage_FiveStudents() {
+    double[] marks = {45, 55, 65, 75, 85};
+    assertEquals(65.0, calculator.calculateClassAverage(marks), 0.01);
+}
 
     // =====================================================================
     // TEST GROUP 5: Pass Rate Calculation
@@ -190,12 +187,12 @@ public class GradeCalculatorTest {
         assertEquals(0.6, calculator.calculatePassRate(marks), 0.01);
     }
 
-    // TODO: Write a test for pass rate where no students pass
+    // TODO 3: No students pass (all below 50)
     @Test
-    public void testPassRate_NonePass() {
-        // YOUR CODE HERE
-        fail("TODO: Implement this test");
-    }
+public void testPassRate_NonePass() {
+    double[] marks = {20, 30, 40, 49};
+    assertEquals(0.0, calculator.calculatePassRate(marks), 0.01);
+}
 
     // =====================================================================
     // TEST GROUP 6: Highest Mark Finder
@@ -213,12 +210,12 @@ public class GradeCalculatorTest {
         assertEquals(70.0, calculator.findHighestMark(marks), 0.01);
     }
 
-    // TODO: Write a test where highest mark is at the beginning of the array
+    // TODO 4: Highest mark is the first element
     @Test
-    public void testHighestMark_FirstElement() {
-        // YOUR CODE HERE
-        fail("TODO: Implement this test");
-    }
+public void testHighestMark_FirstElement() {
+    double[] marks = {95, 60, 70, 45};
+    assertEquals(95.0, calculator.findHighestMark(marks), 0.01);
+}
 
     // =====================================================================
     // TEST GROUP 7: Supplementary Exam Eligibility
@@ -280,10 +277,9 @@ public class GradeCalculatorTest {
         assertFalse(calculator.isValidMark(101));
     }
 
-    // TODO: Write a test for mark value of 105 (should be invalid)
+    // TODO 5: 105 should be invalid
     @Test
-    public void testValidMark_WayOver100() {
-        // YOUR CODE HERE
-        fail("TODO: Implement this test");
-    }
+public void testValidMark_WayOver100() {
+    assertFalse(calculator.isValidMark(105));
+}
 }
